@@ -1,0 +1,111 @@
+{
+  "forall-elim": {
+    "label": "Universal elimination example",
+    "note": "Here we instantiate the universal claim on line 1 with a. Both occurrences of x bound by ∀x become a.\n\nLet R(x,y) mean “x respects y,” with a for Alice and b for Bob. From “Everyone either respects Bob or is respected by Bob,” we infer “Alice either respects Bob or is respected by Bob.”",
+    "proof": [
+      {"wffstr": "∀x(Rxb ∨ Rbx)", "jstr": "Pr"},
+      {"wffstr": "Rab ∨ Rba", "jstr": "∀E 1"}
+    ]
+  },
+  "exists-intro": {
+    "label": "Existential introduction example",
+    "note": "Here we existentially generalize on the name a. From the fact that a stands in relation R to itself, we infer that a stands in relation R to something.\n\nWe could also infer ∃x R(x,x) from line 1. The A(… x … c …) in the schema is a reminder that you can replace some or all occurrences of the name. The proof above replaces the second a. The other conclusion replaces both.",
+    "proof": [
+      {"wffstr": "Raa", "jstr": "Pr"},
+      {"wffstr": "∃xRax", "jstr": "∃I 1"}
+    ]
+  },
+  "forall-intro": {
+    "label": "Universal introduction example",
+    "note": "Here we universally generalize on c, going from H(c,a) to the claim that every object bears H to a. The only assumption in force is the premise ∀x H(x,a), which contains no c.",
+    "proof": [
+      {"wffstr": "∀xHxa", "jstr": "Pr"},
+      {"wffstr": "Hca", "jstr": "∀E 1"},
+      {"wffstr": "∀yHya", "jstr": "∀I 2"}
+    ],
+    "blockedExamples": {
+      "premise": {
+        "label": "Invalid universal introduction with c in a premise",
+        "proof": [
+          {"wffstr": "Hca ∧ Ka", "jstr": "Pr"},
+          {"wffstr": "Hca", "jstr": "∧E 1"},
+          {"wffstr": "∀yHya", "jstr": "∀I 2"}
+        ]
+      },
+      "assumption": {
+        "label": "Invalid universal introduction with c in an undischarged assumption",
+        "proof": [
+          {"wffstr": "Ka", "jstr": "Pr"},
+          [
+            {"wffstr": "Fc ∧ Gc", "jstr": "Hyp"},
+            {"wffstr": "Fc", "jstr": "∧E 2"},
+            {"wffstr": "∀yFy", "jstr": "∀I 3"}
+          ]
+        ]
+      },
+      "lincoln": {
+        "label": "Invalid universal introduction that leaves one occurrence of Lincoln’s name",
+        "proof": [
+          {"wffstr": "∀xTxx", "jstr": "Pr"},
+          {"wffstr": "Tcc", "jstr": "∀E 1"},
+          {"wffstr": "∀xTxc", "jstr": "∀I 2"}
+        ]
+      }
+    }
+  },
+  "exists-elim": {
+    "label": "Existential elimination example",
+    "note": "The temporary name b is absent from both premises and from the conclusion we infer outside the assumption environment.\n\nSuppose everyone in the class submitted the assignment. You also know there’s a student such that if they submitted it, they earned credit. Temporarily call that student Casey. Casey submitted it, so Casey earned credit. Therefore, someone in the class earned credit.",
+    "proof": [
+      {"wffstr": "∃x(Px → Qx)", "jstr": "Pr"},
+      {"wffstr": "∀xPx", "jstr": "Pr"},
+      [
+        {"wffstr": "Pb → Qb", "jstr": "Hyp"},
+        {"wffstr": "Pb", "jstr": "∀E 2"},
+        {"wffstr": "Qb", "jstr": "→E 3,4"},
+        {"wffstr": "∃xQx", "jstr": "∃I 5"}
+      ],
+      {"wffstr": "∃xQx", "jstr": "∃E 1,3–6"}
+    ],
+    "blockedExamples": {
+      "open-assumption": {
+        "label": "Invalid existential elimination with c in an undischarged assumption",
+        "proof": [
+          {"wffstr": "∃xFx", "jstr": "Pr"},
+          [
+            {"wffstr": "Gc", "jstr": "Hyp"},
+            [
+              {"wffstr": "Fc", "jstr": "Hyp"},
+              {"wffstr": "Fc ∧ Gc", "jstr": "∧I 3,2"},
+              {"wffstr": "∃x(Fx ∧ Gx)", "jstr": "∃I 4"}
+            ],
+            {"wffstr": "∃x(Fx ∧ Gx)", "jstr": "∃E 1,3–5"}
+          ]
+        ]
+      },
+      "cited-existential": {
+        "label": "Invalid existential elimination with c in the cited existential sentence",
+        "proof": [
+          {"wffstr": "∀x∃yRxy", "jstr": "Pr"},
+          {"wffstr": "∃yRcy", "jstr": "∀E 1"},
+          [
+            {"wffstr": "Rcc", "jstr": "Hyp"},
+            {"wffstr": "∃xRxx", "jstr": "∃I 3"}
+          ],
+          {"wffstr": "∃xRxx", "jstr": "∃E 2,3–4"}
+        ]
+      },
+      "conclusion": {
+        "label": "Invalid existential elimination with c in the conclusion",
+        "proof": [
+          {"wffstr": "∃xFx", "jstr": "Pr"},
+          [
+            {"wffstr": "Fc", "jstr": "Hyp"},
+            {"wffstr": "Fc ∨ Ga", "jstr": "∨I 2"}
+          ],
+          {"wffstr": "Fc ∨ Ga", "jstr": "∃E 1,2–3"}
+        ]
+      }
+    }
+  }
+}

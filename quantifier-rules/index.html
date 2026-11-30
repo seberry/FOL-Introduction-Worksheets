@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The four Fitch quantifier rules from forall x: Calgary, with brief notes on substitution and choosing names.">
+  <title>The four quantifier rules</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2940;
+      --muted: #4e5d73;
+      --accent: #2944a3;
+      --line: #d5ddee;
+      --paper: #fff;
+      --wash: #f0f3fc;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+    .intro { background: var(--wash); padding: clamp(2.5rem, 6vw, 5rem) 0 2rem; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.025em; }
+    p { margin: 0; }
+    .intro p { margin-top: 1rem; max-width: 62ch; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; margin: 1.45rem 0 0; list-style: none; }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .35rem .9rem;
+      border: 1px solid #a4b5eb;
+      border-radius: .35rem;
+      background: var(--paper);
+      font-size: .95rem;
+      text-decoration: none;
+    }
+    nav a:hover { border-color: var(--accent); text-decoration: underline; }
+    .comparison {
+      margin: 2rem 0 0;
+      padding: 1.15rem 1.35rem;
+      border-inline-start: .25rem solid var(--accent);
+      background: var(--wash);
+    }
+    .comparison h2 { font-size: 1.35rem; margin-bottom: .4rem; }
+    .comparison p + p { margin-top: .55rem; }
+    .rule { padding: 2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .rule h2 span { margin-inline-start: .45em; font-size: .73em; color: var(--accent); white-space: nowrap; }
+    .rule-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: clamp(1rem, 3vw, 2.75rem);
+      align-items: start;
+      margin-top: 1.1rem;
+    }
+    figure { margin: 0; min-width: 0; padding: 1rem; background: var(--wash); border-radius: .35rem; }
+    figcaption, .note-heading, .source { font-size: .875rem; }
+    figcaption, .note-heading { font-weight: 700; color: var(--muted); }
+    figcaption { margin-bottom: .55rem; }
+    .math { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+    blockquote { margin: .7rem 0 0; }
+    .rule-note p + p { margin-top: .55rem; }
+    .source { margin-top: .8rem; }
+    .checks { margin: .4rem 0 0; padding-inline-start: 1.35rem; }
+    .checks li + li { margin-top: .28rem; }
+    .worked-example { margin-top: 1rem; max-width: 35rem; }
+    .worked-example figure { margin-top: .55rem; }
+    .worked-example p { margin-top: .55rem; }
+    .blocked-cases > li + li, .blocked-cases ul > li + li { margin-top: .9rem; }
+    .blocked-cases .invalid-step { color: #952f36; }
+    .blocked-cases .blocking-line,
+    .proof-attempt:has(> .attempt-answer[open]) .blocking-line { background: #fceae7; }
+    .proof-attempt { margin: .55rem 0 0; }
+    .proof-attempt > figure { margin-top: .4rem; }
+    .attempt-answer { margin: .6rem 0 .9rem; padding-inline-start: 1rem; }
+    .practice { margin-top: 1.25rem; }
+    .practice h3 { margin: 0; font-size: .95rem; }
+    summary { color: var(--accent); cursor: pointer; width: fit-content; }
+    footer { padding: 1.45rem 0 2.5rem; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 46rem) {
+      .rule-body { grid-template-columns: 1fr; }
+      figure { max-width: 27rem; }
+    }
+    @media (max-width: 23rem) {
+      .wrap { width: calc(100% - 1.5rem); }
+      figure { padding: .8rem .65rem; }
+    }
+  </style>
+  <style>
+.fitch-html {
+  width: 100%;
+  border-collapse: collapse;
+  font: 1.05em/1.5 "Cambria Math", "STIX Two Math", Georgia, serif;
+  text-align: start;
+}
+.fitch-html td, .fitch-html th { padding: 0; border: 0; }
+.fitch-html td { vertical-align: top; }
+.fitch-html .fitch-html-number {
+  width: 1%;
+  padding: .12em .55em .12em 0;
+  font-weight: normal;
+  text-align: end;
+  vertical-align: top;
+}
+.fitch-html .fitch-html-citation {
+  width: 1%;
+  padding: .12em 0 .12em .65em;
+  white-space: pre;
+}
+.fitch-html .fitch-html-scopes { display: flex; }
+.fitch-html .fitch-html-rail {
+  flex: 0 0 clamp(.55em, 2vw, 1em);
+  border-inline-start: 1px solid;
+}
+.fitch-html .fitch-html-content {
+  min-width: 0;
+  flex: 1;
+  border-inline-start: 1px solid;
+}
+.fitch-html .fitch-html-formula {
+  display: inline-block;
+  max-width: 100%;
+  padding: .12em .5em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.fitch-html .fitch-html-header { border-block-end: 1px solid; }
+.fitch-html .fitch-html-gap .fitch-html-scopes { min-height: .42em; }
+.fitch-html .fitch-html-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 27rem) {
+  .fitch-html .fitch-html-citation { white-space: pre-wrap; }
+}
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <div class="wrap">
+      <h1>The four quantifier rules</h1>
+      <p>In the Fitch schemas below, <i>c</i> is a name, <i>x</i> is a variable, and <i>m</i>, <i>i</i>, and <i>j</i> stand for line numbers.</p>
+      <nav aria-label="Quantifier rules">
+        <ul>
+          <li><a href="#forall-elim" aria-label="Universal elimination">∀E</a></li>
+          <li><a href="#exists-intro" aria-label="Existential introduction">∃I</a></li>
+          <li><a href="#forall-intro" aria-label="Universal introduction">∀I</a></li>
+          <li><a href="#exists-elim" aria-label="Existential elimination">∃E</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside class="comparison" aria-labelledby="introduction-elimination">
+      <h2 id="introduction-elimination">Introduction and elimination</h2>
+      <p>As usual, <strong>∀I</strong> is a rule for proving a universal claim. It “introduces” the universal quantifier. <strong>∀E</strong> is a rule for reasoning from a universal claim to prove something else. It “eliminates” the universal quantifier.</p>
+      <p>The same pattern applies to existential claims. <strong>∃I</strong> lets you prove one, and <strong>∃E</strong> lets you reason from one.</p>
+    </aside>
+
+    <section class="rule" id="forall-elim" aria-labelledby="forall-elim-title">
+      <h2 id="forall-elim-title">Universal elimination <span>∀E</span></h2>
+      <div class="rule-body">
+        <figure>
+          <figcaption>Textbook schema</figcaption>
+          <!-- Generated from quantifier-schemas.json -->
+          <table class="fitch-html" aria-label="Universal elimination schema">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">m</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀xA(… x … x …)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number"></th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">A(… c … c …)</span></div></div></td><td class="fitch-html-citation">∀E m</td></tr>
+          </tbody>
+          </table>
+        </figure>
+        <div class="rule-note">
+          <p class="note-heading">How to use it</p>
+          <p>When <span class="math">∀x</span> is the main operator, drop it and put the same name in every position it bound. You can pick a name already in the proof.</p>
+          <p class="source"><a href="https://forallx.openlogicproject.org/forallxyyc.pdf#page=308"><cite>forall x: Calgary</cite>, §36.1</a></p>
+        </div>
+      </div>
+      <details class="worked-example">
+        <summary>Example using ∀E</summary>
+        <figure>
+          <!-- Generated from quantifier-examples.json -->
+          <table class="fitch-html" aria-label="Universal elimination example">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀x(R(x,b) ∨ R(b,x))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">R(<strong>a</strong>,b) ∨ R(b,<strong>a</strong>)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+          </tbody>
+          </table>
+          <p>Here we instantiate the universal claim on line 1 with <strong>a</strong>. Both occurrences of <i>x</i> bound by ∀x become <strong>a</strong>.</p>
+          <p>Let <span class="math">R(x,y)</span> mean “<i>x</i> respects <i>y</i>,” with <i>a</i> for Alice and <i>b</i> for Bob. From “Everyone either respects Bob or is respected by Bob,” we infer “Alice either respects Bob or is respected by Bob.”</p>
+        </figure>
+      </details>
+      <div class="practice">
+        <h3>Practice: Give a Fitch proof</h3>
+        <ol class="checks math">
+          <li>∀x K(a,x,x) ⊢ K(a,c,c)</li>
+          <li>∀x (F(x) ↔ G(a)) ⊢ F(b) ↔ G(a)</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="rule" id="exists-intro" aria-labelledby="exists-intro-title">
+      <h2 id="exists-intro-title">Existential introduction <span>∃I</span></h2>
+      <div class="rule-body">
+        <figure>
+          <figcaption>Textbook schema</figcaption>
+          <!-- Generated from quantifier-schemas.json -->
+          <table class="fitch-html" aria-label="Existential introduction schema">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">m</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">A(… c … c …)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number"></th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xA(… x … c …)</span></div></div></td><td class="fitch-html-citation">∃I m</td></tr>
+          </tbody>
+          </table>
+        </figure>
+        <div class="rule-note">
+          <p class="note-heading">How to use it</p>
+          <p>Pick one name as your witness. You may replace some or all occurrences of that name with <i>x</i>. The new <span class="math">∃x</span> has to bind the positions you replace.</p>
+          <p class="source"><a href="https://forallx.openlogicproject.org/forallxyyc.pdf#page=309"><cite>forall x: Calgary</cite>, §36.2</a></p>
+          <details class="worked-example rule-check">
+            <summary>Test your understanding of what to check</summary>
+            <p class="note-heading">Before you use ∃I, check both</p>
+            <ol class="checks">
+              <li><strong>The name.</strong> Are you generalizing on a single name?</li>
+              <li><strong>The replacements.</strong> Did you replace some or all occurrences of that name with a variable bound by the new ∃ and leave the rest of the formula as it was?</li>
+            </ol>
+            <p>Look at the final step in each proof. Starting with check 1, which check fails first, or do both pass?</p>
+            <!-- Generated from quantifier-rule-checks.json -->
+            <details class="proof-attempt" name="attempts-for-exists-intro" open>
+              <summary>Attempt 1</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 1">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>F(a) → G(b)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃x(F(a) → G(x))</span></div></div></td><td class="fitch-html-citation">∃I 1</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Both checks pass.</strong> Only b was generalized. The rest of the conditional stayed the same.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-exists-intro">
+              <summary>Attempt 2</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 2">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>¬M(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xM(x)</span></div></div></td><td class="fitch-html-citation">∃I 1</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 2 fails.</strong> Line 2 drops the negation. The replacements are the only changes permitted inside the scope of the new quantifier.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-exists-intro">
+              <summary>Attempt 3</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 3">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>R(a,b)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xR(x,x)</span></div></div></td><td class="fitch-html-citation">∃I 1</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 1 fails.</strong> Line 2 replaces both a and b with x. One application of ∃I generalizes on a single name.</p>
+              </details>
+            </details>
+          </details>
+        </div>
+      </div>
+      <details class="worked-example">
+        <summary>Example using ∃I</summary>
+        <figure>
+          <!-- Generated from quantifier-examples.json -->
+          <table class="fitch-html" aria-label="Existential introduction example">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>R(a,a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xR(a,x)</span></div></div></td><td class="fitch-html-citation">∃I 1</td></tr>
+          </tbody>
+          </table>
+          <p>Here we existentially generalize on the name <strong>a</strong>. From the fact that <i>a</i> stands in relation <i>R</i> to itself, we infer that <i>a</i> stands in relation <i>R</i> to something.</p>
+          <p>We could also infer <span class="math">∃x R(x,x)</span> from line 1. The <span class="math">A(… x … c …)</span> in the schema is a reminder that you can replace some or all occurrences of the name. The proof above replaces the second <i>a</i>. The other conclusion replaces both.</p>
+        </figure>
+      </details>
+      <div class="practice">
+        <h3>Practice: Give a Fitch proof</h3>
+        <ol class="checks math">
+          <li>¬S(a,b) ⊢ ∃x ¬S(a,x)</li>
+          <li>F(a) ∨ G(b) ⊢ ∃x (F(a) ∨ G(x))</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="rule" id="forall-intro" aria-labelledby="forall-intro-title">
+      <h2 id="forall-intro-title">Universal introduction <span>∀I</span></h2>
+      <div class="rule-body">
+        <figure>
+          <figcaption>Textbook schema and condition</figcaption>
+          <!-- Generated from quantifier-schemas.json -->
+          <table class="fitch-html" aria-label="Universal introduction schema">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">m</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">A(… c … c …)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number"></th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀xA(… x … x …)</span></div></div></td><td class="fitch-html-citation">∀I m</td></tr>
+          </tbody>
+          </table>
+          <blockquote cite="https://forallx.openlogicproject.org/forallxyyc.pdf#page=312">
+            <p>“where the name <i>c</i> must not occur in a premise or an undischarged assumption.”</p>
+          </blockquote>
+        </figure>
+        <div class="rule-note">
+          <p class="note-heading">How to use it</p>
+          <p>To prove something about every object, first derive it for an arbitrary name.</p>
+          <p class="note-heading">Before you use ∀I, check both</p>
+          <ol class="checks">
+            <li><strong>The name.</strong> Is it absent from every premise and every undischarged assumption?</li>
+            <li><strong>The replacements.</strong> Did you replace every occurrence of that name with a variable bound by the new ∀?</li>
+          </ol>
+          <p class="source"><a href="https://forallx.openlogicproject.org/forallxyyc.pdf#page=312"><cite>forall x: Calgary</cite>, §36.4</a></p>
+          <details class="worked-example rule-check">
+            <summary>Test your understanding of what to check</summary>
+            <p>Look at the final step in each proof. Starting with check 1, which check fails first, or do both pass?</p>
+            <!-- Generated from quantifier-rule-checks.json -->
+            <details class="proof-attempt" name="attempts-for-forall-intro" open>
+              <summary>Attempt 1</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 1">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>K(a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>L(c) ∧ M(a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">L(c)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∀xL(x)</span></div></div></td><td class="fitch-html-citation">∀I 3<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 1 fails.</strong> The assumption on line 2 contains c, and the last step is still inside its assumption environment.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-forall-intro">
+              <summary>Attempt 2</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 2">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>M(c) ∧ N(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">M(c)</span></div></div></td><td class="fitch-html-citation">∧E 1<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">(M(c) ∧ N(c)) → M(c)</span></div></div></td><td class="fitch-html-citation">→I 1–2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀x((M(x) ∧ N(x)) → M(x))</span></div></div></td><td class="fitch-html-citation">∀I 3</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Both checks pass.</strong> The assumption containing c was discharged before the final line. The ∀I step replaces every occurrence of c in line 3.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-forall-intro">
+              <summary>Attempt 3</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 3">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀xJ(x,x)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">J(d,d)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+                <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀xJ(x,d)</span></div></div></td><td class="fitch-html-citation">∀I 2</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 2 fails.</strong> The name d is absent from the premise, but the last line replaces only one occurrence of d.</p>
+              </details>
+            </details>
+          </details>
+        </div>
+      </div>
+      <details class="worked-example">
+        <summary>Example using ∀I</summary>
+        <figure>
+          <!-- Generated from quantifier-examples.json -->
+          <table class="fitch-html" aria-label="Universal introduction example">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀xH(x,a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">H(c,a)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀yH(y,a)</span></div></div></td><td class="fitch-html-citation">∀I 2</td></tr>
+          </tbody>
+          </table>
+          <p>Here we universally generalize on <i>c</i>, going from <span class="math">H(c,a)</span> to the claim that every object bears <i>H</i> to <i>a</i>. The only assumption in force is the premise <span class="math">∀x H(x,a)</span>, which contains no <i>c</i>.</p>
+        </figure>
+      </details>
+      <details class="worked-example">
+        <summary>When ∀I is blocked</summary>
+        <ul class="checks blocked-cases">
+          <li>
+            <strong>The name you’re trying to universally generalize on occurs in a premise.</strong> The line above the main separator is a premise. Its <i>c</i> blocks the attempted ∀I on line 3.
+            <!-- blocked-example: premise -->
+            <figure>
+              <table class="fitch-html" aria-label="Invalid universal introduction with c in a premise">
+              <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+              <tbody>
+              <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>H(<strong>c</strong>,a) ∧ K(a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">H(c,a)</span></div></div></td><td class="fitch-html-citation">∧E 1</td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀yH(y,a)</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∀I 2</td></tr>
+              </tbody>
+              </table>
+            </figure>
+          </li>
+          <li>
+            <strong>The name you’re trying to universally generalize on occurs in an undischarged assumption.</strong> The assumption at the top of the inner assumption environment contains <i>c</i>. Line 4 is still inside that environment, so the assumption is still in force.
+            <!-- blocked-example: assumption -->
+            <figure>
+              <table class="fitch-html" aria-label="Invalid universal introduction with c in an undischarged assumption">
+              <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+              <tbody>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>K(a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>F(<strong>c</strong>) ∧ G(<strong>c</strong>)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">F(c)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∀yF(y)</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∀I 3<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+              </tbody>
+              </table>
+            </figure>
+          </li>
+          <li>
+            <strong>We replaced only one occurrence.</strong> From “Everyone is as tall as themselves,” we can infer “Abraham Lincoln is as tall as himself.” If <i>c</i> names Lincoln, that takes us from <span class="math">∀x T(x,x)</span> to <span class="math">T(c,c)</span>. Trying to infer “Everyone is as tall as Abraham Lincoln,” <span class="math">∀x T(x,c)</span>, changes only the first <i>c</i>. A ∀I step on that name requires replacing both.
+            <!-- blocked-example: forall-intro/lincoln -->
+            <figure>
+              <table class="fitch-html" aria-label="Invalid universal introduction that leaves one occurrence of Lincoln’s name">
+              <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+              <tbody>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀xT(x,x)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">T(c,c)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+              <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀xT(x,<strong>c</strong>)</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∀I 2</td></tr>
+              </tbody>
+              </table>
+            </figure>
+          </li>
+        </ul>
+      </details>
+      <div class="practice">
+        <h3>Practice: Give a Fitch proof</h3>
+        <ol class="checks math">
+          <li>∀x P(x) ⊢ ∀y P(y)</li>
+          <li>∀x∀y T(x,y) ⊢ ∀y T(y,y)</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="rule" id="exists-elim" aria-labelledby="exists-elim-title">
+      <h2 id="exists-elim-title">Existential elimination <span>∃E</span></h2>
+      <div class="rule-body">
+        <figure>
+          <figcaption>Textbook schema and excerpt</figcaption>
+          <!-- Generated from quantifier-schemas.json -->
+          <table class="fitch-html" aria-label="Existential elimination schema">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">m</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xA(… x … x …)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">i</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>A(… c … c …)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number"></th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula"><span aria-hidden="true">⋮</span><span class="fitch-html-sr">Intermediate lines omitted.</span></span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">j</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">B</span></div></div></td><td class="fitch-html-citation"><span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+          <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number"></th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">B</span></div></div></td><td class="fitch-html-citation">∃E m, i–j</td></tr>
+          </tbody>
+          </table>
+          <blockquote cite="https://forallx.openlogicproject.org/forallxyyc.pdf#page=316">
+            <p>“<i>c</i> must not occur in any assumption undischarged before line <i>i</i>”</p>
+          </blockquote>
+        </figure>
+        <div class="rule-note">
+          <p class="note-heading">How to use it</p>
+          <p>We know that something is <i>F</i>. Give it a fresh, temporary name, <i>c</i>, and assume <span class="math">F(c)</span> in a new assumption environment. If that reasoning gives you a conclusion that no longer mentions <i>c</i>, you can carry the conclusion outside the environment.</p>
+          <p>Cite the existential sentence and the line range of the assumption environment.</p>
+          <p class="note-heading">Before you use ∃E, check both</p>
+          <ol class="checks">
+            <li><strong>The temporary name.</strong> Is it fresh? Check that it is absent from the premises, the assumptions still in force when the assumption environment opens, and the cited existential sentence on line <i>m</i>.</li>
+            <li><strong>The conclusion.</strong> Is the temporary name absent from the conclusion <i>B</i> you want to infer outside the assumption environment?</li>
+          </ol>
+          <p class="source"><a href="https://forallx.openlogicproject.org/forallxyyc.pdf#page=316">All three conditions in <cite>forall x: Calgary</cite>, §36.5</a></p>
+          <details class="worked-example rule-check">
+            <summary>Test your understanding of what to check</summary>
+            <p>Look at the final step in each proof. Starting with check 1, which check fails first, or do both pass?</p>
+            <!-- Generated from quantifier-rule-checks.json -->
+            <details class="proof-attempt" name="attempts-for-exists-elim" open>
+              <summary>Attempt 1</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 1">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∃x(M(x) ∧ N(x))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>M(c) ∧ N(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">M(c)</span></div></div></td><td class="fitch-html-citation">∧E 2<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">M(c)</span></div></div></td><td class="fitch-html-citation">∃E 1,2–3</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 2 fails.</strong> The name c is fresh when the assumption environment opens, but the conclusion on the last line still contains c.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-exists-elim">
+              <summary>Attempt 2</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 2">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>∃x(L(x) ∧ M(a))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>N(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>L(c) ∧ M(a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">M(a)</span></div></div></td><td class="fitch-html-citation">∧E 3<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">M(a)</span></div></div></td><td class="fitch-html-citation">∃E 1,3–4</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Check 1 fails.</strong> The conclusion leaves c behind, but c already occurs in the premise on line 2 when the assumption environment opens.</p>
+              </details>
+            </details>
+            <details class="proof-attempt" name="attempts-for-exists-elim">
+              <summary>Attempt 3</summary>
+              <figure>
+                <table class="fitch-html" aria-label="Fitch proof attempt 3">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∃xR(x,a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>R(c,a)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃yR(c,y)</span></div></div></td><td class="fitch-html-citation">∃I 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃x∃yR(x,y)</span></div></div></td><td class="fitch-html-citation">∃I 3<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃x∃yR(x,y)</span></div></div></td><td class="fitch-html-citation">∃E 1,2–4</td></tr>
+                </tbody>
+                </table>
+              </figure>
+              <details class="attempt-answer">
+                <summary>Check your answer</summary>
+                <p><strong>Both checks pass.</strong> The temporary name c is fresh when the assumption environment opens and is absent from the conclusion.</p>
+              </details>
+            </details>
+          </details>
+        </div>
+      </div>
+      <details class="worked-example">
+        <summary>Example using ∃E</summary>
+        <figure>
+          <!-- Generated from quantifier-examples.json -->
+          <table class="fitch-html" aria-label="Existential elimination example">
+          <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+          <tbody>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>∃x(P(x) → Q(x))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀xP(x)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>P(b) → Q(b)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">P(b)</span></div></div></td><td class="fitch-html-citation">∀E 2</td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">Q(b)</span></div></div></td><td class="fitch-html-citation">→E 3,4</td></tr>
+          <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃xQ(x)</span></div></div></td><td class="fitch-html-citation">∃I 5<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+          <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">7</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xQ(x)</span></div></div></td><td class="fitch-html-citation">∃E 1,3–6</td></tr>
+          </tbody>
+          </table>
+          <p>The temporary name <i>b</i> is absent from both premises and from the conclusion we infer outside the assumption environment.</p>
+          <p>Suppose everyone in the class submitted the assignment. You also know there’s a student such that if they submitted it, they earned credit. Temporarily call that student Casey. Casey submitted it, so Casey earned credit. Therefore, someone in the class earned credit.</p>
+        </figure>
+      </details>
+      <details class="worked-example">
+        <summary>When ∃E is blocked</summary>
+        <ol class="checks blocked-cases">
+          <li>
+            <strong>The name wasn’t fresh when we instantiated the existential.</strong>
+            <ul class="checks">
+              <li>
+                <strong>The temporary name occurs in an assumption still in force.</strong> Line 2 already mentions <i>c</i>. Its assumption environment is still open when we try to use ∃E on line 6.
+                <!-- blocked-example: exists-elim/open-assumption -->
+                <figure>
+                  <table class="fitch-html" aria-label="Invalid existential elimination with c in an undischarged assumption">
+                  <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                  <tbody>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∃xF(x)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                  <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>G(<strong>c</strong>)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>F(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">F(c) ∧ G(c)</span></div></div></td><td class="fitch-html-citation">∧I 3,2</td></tr>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃x(F(x) ∧ G(x))</span></div></div></td><td class="fitch-html-citation">∃I 4<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                  <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃x(F(x) ∧ G(x))</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∃E 1,3–5<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                  </tbody>
+                  </table>
+                </figure>
+              </li>
+              <li>
+                <strong>The temporary name occurs in the cited existential sentence.</strong> Line 2 already uses <i>c</i> in the first argument of <i>R</i>. Using <i>c</i> again for the object the existential sentence says exists would treat the two objects as the same.
+                <!-- blocked-example: exists-elim/cited-existential -->
+                <figure>
+                  <table class="fitch-html" aria-label="Invalid existential elimination with c in the cited existential sentence">
+                  <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                  <tbody>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀x∃yR(x,y)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                  <tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃yR(<strong>c</strong>,y)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>R(c,c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                  <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">∃xR(x,x)</span></div></div></td><td class="fitch-html-citation">∃I 3<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+                  <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃xR(x,x)</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∃E 2,3–4</td></tr>
+                  </tbody>
+                  </table>
+                </figure>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>The conclusion still contains the temporary name.</strong> The conclusion on line 4 still refers to <i>c</i>. That temporary name can’t leave the assumption environment this way.
+            <!-- blocked-example: exists-elim/conclusion -->
+            <figure>
+              <table class="fitch-html" aria-label="Invalid existential elimination with c in the conclusion">
+              <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+              <tbody>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∃xF(x)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of assumption environment. Assumption. </span>F(c)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+              <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">F(c) ∨ G(a)</span></div></div></td><td class="fitch-html-citation">∨I 2<span class="fitch-html-sr"> End of assumption environment.</span></td></tr>
+              <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row blocking-line"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">F(<strong>c</strong>) ∨ G(a)</span></div></div></td><td class="fitch-html-citation"><strong class="invalid-step">Invalid</strong> ∃E 1,2–3</td></tr>
+              </tbody>
+              </table>
+            </figure>
+          </li>
+        </ol>
+      </details>
+      <div class="practice">
+        <h3>Practice: Give a Fitch proof</h3>
+        <ol class="checks math">
+          <li>∃x (F(a) ∧ R(a,x)) ⊢ F(a)</li>
+          <li>∃x P(x) ⊢ ∃x (Q(a) ∨ P(x))</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Rule schemas and quotations from <cite>forall x: Calgary</cite> by P. D. Magnus, Tim Button, Robert Trueman, and Richard Zach. Diagrams retypeset in course notation. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p>Fitch layout reference: <a href="https://github.com/OpenLogicProject/fitch-checker">the Open Logic Project checker</a>, originally written by Kevin C. Klement.</p>
+  </footer>
+</body>
+</html>

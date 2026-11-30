@@ -1,0 +1,109 @@
+{
+  "exists-intro": [
+    {
+      "result": "Both checks pass.",
+      "feedback": "Only b was generalized. The rest of the conditional stayed the same.",
+      "proof": [
+        {"wffstr": "Fa → Gb", "jstr": "Pr"},
+        {"wffstr": "∃x(Fa → Gx)", "jstr": "∃I 1"}
+      ]
+    },
+    {
+      "result": "Check 2 fails.",
+      "feedback": "Line 2 drops the negation. The replacements are the only changes permitted inside the scope of the new quantifier.",
+      "blockingLine": 2,
+      "proof": [
+        {"wffstr": "¬Mc", "jstr": "Pr"},
+        {"wffstr": "∃xMx", "jstr": "∃I 1"}
+      ]
+    },
+    {
+      "result": "Check 1 fails.",
+      "feedback": "Line 2 replaces both a and b with x. One application of ∃I generalizes on a single name.",
+      "blockingLine": 1,
+      "proof": [
+        {"wffstr": "Rab", "jstr": "Pr"},
+        {"wffstr": "∃xRxx", "jstr": "∃I 1"}
+      ]
+    }
+  ],
+  "forall-intro": [
+    {
+      "result": "Check 1 fails.",
+      "feedback": "The assumption on line 2 contains c, and the last step is still inside its assumption environment.",
+      "blockingLine": 2,
+      "proof": [
+        {"wffstr": "Ka", "jstr": "Pr"},
+        [
+          {"wffstr": "Lc ∧ Ma", "jstr": "Hyp"},
+          {"wffstr": "Lc", "jstr": "∧E 2"},
+          {"wffstr": "∀xLx", "jstr": "∀I 3"}
+        ]
+      ]
+    },
+    {
+      "result": "Both checks pass.",
+      "feedback": "The assumption containing c was discharged before the final line. The ∀I step replaces every occurrence of c in line 3.",
+      "proof": [
+        [
+          {"wffstr": "Mc ∧ Nc", "jstr": "Hyp"},
+          {"wffstr": "Mc", "jstr": "∧E 1"}
+        ],
+        {"wffstr": "(Mc ∧ Nc) → Mc", "jstr": "→I 1–2"},
+        {"wffstr": "∀x((Mx ∧ Nx) → Mx)", "jstr": "∀I 3"}
+      ]
+    },
+    {
+      "result": "Check 2 fails.",
+      "feedback": "The name d is absent from the premise, but the last line replaces only one occurrence of d.",
+      "blockingLine": 3,
+      "proof": [
+        {"wffstr": "∀xJxx", "jstr": "Pr"},
+        {"wffstr": "Jdd", "jstr": "∀E 1"},
+        {"wffstr": "∀xJxd", "jstr": "∀I 2"}
+      ]
+    }
+  ],
+  "exists-elim": [
+    {
+      "result": "Check 2 fails.",
+      "feedback": "The name c is fresh when the assumption environment opens, but the conclusion on the last line still contains c.",
+      "blockingLine": 4,
+      "proof": [
+        {"wffstr": "∃x(Mx ∧ Nx)", "jstr": "Pr"},
+        [
+          {"wffstr": "Mc ∧ Nc", "jstr": "Hyp"},
+          {"wffstr": "Mc", "jstr": "∧E 2"}
+        ],
+        {"wffstr": "Mc", "jstr": "∃E 1,2–3"}
+      ]
+    },
+    {
+      "result": "Check 1 fails.",
+      "feedback": "The conclusion leaves c behind, but c already occurs in the premise on line 2 when the assumption environment opens.",
+      "blockingLine": 2,
+      "proof": [
+        {"wffstr": "∃x(Lx ∧ Ma)", "jstr": "Pr"},
+        {"wffstr": "Nc", "jstr": "Pr"},
+        [
+          {"wffstr": "Lc ∧ Ma", "jstr": "Hyp"},
+          {"wffstr": "Ma", "jstr": "∧E 3"}
+        ],
+        {"wffstr": "Ma", "jstr": "∃E 1,3–4"}
+      ]
+    },
+    {
+      "result": "Both checks pass.",
+      "feedback": "The temporary name c is fresh when the assumption environment opens and is absent from the conclusion.",
+      "proof": [
+        {"wffstr": "∃xRxa", "jstr": "Pr"},
+        [
+          {"wffstr": "Rca", "jstr": "Hyp"},
+          {"wffstr": "∃yRcy", "jstr": "∃I 2"},
+          {"wffstr": "∃x∃yRxy", "jstr": "∃I 3"}
+        ],
+        {"wffstr": "∃x∃yRxy", "jstr": "∃E 1,2–4"}
+      ]
+    }
+  ]
+}

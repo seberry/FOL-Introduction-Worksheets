@@ -1,0 +1,219 @@
+\DocumentMetadata{lang=en-US,pdfstandard=A-2b,uncompress}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage{xcolor,graphicx}
+\usepackage[hidelinks,pdftitle={First-order logic proofs | Final quiz study sheet},pdflang={en-US}]{hyperref}
+\title{First-order logic proofs | Final quiz study sheet}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{ink}{HTML}{18283E}
+\definecolor{muted}{HTML}{414E5E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\labeltext}[1]{\textsf{\footnotesize\bfseries\color{muted}#1}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3pt}{6pt}{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{8pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}{0pt}{3pt}{\sffamily\bfseries\color{ink}}}
+\makeatother
+\usepackage[tagged,highstructure]{accessibility}
+\newcommand{\pagetitle}[1]{\section*{#1}}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\ruletitle}[1]{\subsubsection*{#1}}
+\newcommand{\ruletext}[1]{\par{\small #1\par}}
+\newcommand{\studycite}[2]{#1\ #2}
+\newcommand{\form}[2]{A(\ldots #1\ldots #2\ldots)}
+\newcommand{\hint}[1]{\textbf{Hint:} #1}
+\newcommand{\problem}[2]{\item $\displaystyle #1 \;\vdash\; #2$}
+\newenvironment{problems}[1]{%
+  \begin{enumerate}\setcounter{enumi}{#1}\setlength{\itemsep}{6pt}%
+}{\end{enumerate}}
+\newcommand{\allE}{$\forall$E}
+\newcommand{\allI}{$\forall$I}
+\newcommand{\someE}{$\exists$E}
+\newcommand{\someI}{$\exists$I}
+
+\begin{document}
+\labeltext{FINAL QUIZ STUDY SHEET}
+\pagetitle{First-order logic proofs}
+\sectiontitle{Abbreviated quantifier schemas}
+In these schemas, $c$ is a name, $x$ is a variable, and $m,i,j$ stand for
+line numbers.
+
+\vspace{13pt}
+\begin{minipage}[t]{0.47\textwidth}
+\ruletitle{Universal elimination}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ue}{\forall x\form{x}{x}}
+%   \have[~]{ueout}{\form{c}{c}}\Ae{ue}
+% \end{nd}$
+\alt{Line m: for every x, A with x in the indicated positions. Infer A with c in those positions by universal elimination on line m.}
+\includegraphics[width=165.17bp]{proof-images/universal-elimination.png}\par
+% \ruletext{Use the same name for every occurrence of $x$ bound by the outer $\forall x$. You may use a name that is already in the proof.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\ruletitle{Existential introduction}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ei}{\form{c}{c}}
+%   \have[~]{eiout}{\exists x\form{x}{c}}\Ei{ei}
+% \end{nd}$
+\alt{Line m: A with c in the indicated positions. Infer there exists an x such that A, with x replacing some or all of those occurrences of c, by existential introduction on line m.}
+\includegraphics[width=160.17bp]{proof-images/existential-introduction.png}\par
+% \ruletext{Choose one name $c$. You may replace some or all occurrences of $c$ with $x$, where the new $\exists x$ will bind them.}
+\end{minipage}
+
+\vspace{15pt}
+\begin{minipage}[t]{0.47\textwidth}
+\ruletitle{Universal introduction}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ui}{\form{c}{c}}
+%   \have[~]{uiout}{\forall x\form{x}{x}}\Ai{ui}
+% \end{nd}$
+\alt{Line m: A with c in the indicated positions. Infer for every x, A with x in those positions, by universal introduction on line m.}
+\includegraphics[width=161.69bp]{proof-images/universal-introduction.png}\par
+\ruletext{$c$ must not occur in any undischarged assumption}
+% \ruletext{The name $c$ must be absent from the premises and any still-open assumption. Replace every occurrence of $c$ with $x$, where the new $\forall x$ will bind it.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\ruletitle{Existential elimination}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ee}{\exists x\form{x}{x}}
+%   \open
+%   \hypo[i]{eestart}{\form{c}{c}}
+%   \have[~]{eedots}{\vdots}
+%   \have[j]{eeend}{B}
+%   \close
+%   \have[~]{eeout}{B}\Ee{ee,eestart-eeend}
+% \end{nd}$
+\alt{Line m: there exists an x such that A. Open a subproof at line i with A using c in place of x. Derive B at line j and close the subproof. Infer B outside the subproof by existential elimination, citing line m and the subproof from i through j.}
+\includegraphics[width=188.75bp]{proof-images/existential-elimination.png}\par
+\ruletext{$c$ must not occur in any undischarged assumption, in $\exists x\form{x}{x}$, or in $B$}
+% \ruletext{Choose $c$ so it is absent from the premises, any assumption open before line $i$, the existential sentence on line $m$, and the conclusion $B$.}
+\end{minipage}
+
+\vspace{13pt}
+\sectiontitle{Useful TFL rules}
+\begin{minipage}[t]{0.30\textwidth}
+\ruletitle{Conjunction elimination}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ae}{A\land B}
+%   \have[~]{aeout}{A}\ae{ae}
+% \end{nd}$
+\alt{Line m: A and B. Infer A by conjunction elimination on line m.}
+\includegraphics[width=108.62bp]{proof-images/conjunction-elimination-left.png}\par
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{aesecond}{A\land B}
+%   \have[~]{aesecondout}{B}\ae{aesecond}
+% \end{nd}$
+\alt{Line m: A and B. Infer B by conjunction elimination on line m.}
+\includegraphics[width=108.62bp]{proof-images/conjunction-elimination-right.png}\par
+% \ruletext{You may take either conjunct.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\textwidth}
+\ruletitle{Conjunction introduction}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{aileft}{A}
+%   \have[n]{airight}{B}
+%   \have[~]{aiout}{A\land B}\ai{aileft,airight}
+% \end{nd}$
+\alt{Line m: A. Line n: B. Infer A and B by conjunction introduction on lines m and n.}
+\includegraphics[width=118.35bp]{proof-images/conjunction-introduction.png}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\textwidth}
+\ruletitle{Conditional elimination}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{ieif}{A\to B}
+%   \have[n]{ieant}{A}
+%   \have[~]{ieout}{B}\by{$\to$E}{ieif,ieant}
+% \end{nd}$
+\alt{Line m: if A then B. Line n: A. Infer B by conditional elimination on lines m and n.}
+\includegraphics[width=130.32bp]{proof-images/conditional-elimination.png}\par
+\end{minipage}
+
+\vspace{9pt}
+\begin{minipage}[t]{0.30\textwidth}
+\ruletitle{Disjunction introduction}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{oi}{A}
+%   \have[~]{oiout}{A\lor B}\oi{oi}
+% \end{nd}$
+\alt{Line m: A. Infer A or B by disjunction introduction on line m.}
+\includegraphics[width=105.14bp]{proof-images/disjunction-introduction-left.png}\par
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{oisecond}{A}
+%   \have[~]{oisecondout}{B\lor A}\oi{oisecond}
+% \end{nd}$
+\alt{Line m: A. Infer B or A by disjunction introduction on line m.}
+\includegraphics[width=105.14bp]{proof-images/disjunction-introduction-right.png}\par
+% \ruletext{$B\lor A$ also follows.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\textwidth}
+\ruletitle{Negation elimination}
+% $\begin{nd}[justformat=studycite,justsep=1.25em,linethickness=.16mm]
+%   \have[m]{neneg}{\neg A}
+%   \have[n]{nepos}{A}
+%   \have[~]{neout}{\bot}\ne{neneg,nepos}
+% \end{nd}$
+\alt{Line m: not A. Line n: A. Infer contradiction by negation elimination on lines m and n.}
+\includegraphics[width=108.17bp]{proof-images/negation-elimination.png}\par
+\end{minipage}\hfill\hspace*{0.29\textwidth}
+
+\vfill
+{\footnotesize\color{muted}Rule schemas adapted from
+\href{https://forallx.openlogicproject.org/forallxyyc.pdf\#page=427}{\emph{forall x: Calgary}, Appendix C, §§C.4 and C.6}
+ (Magnus, Button, Trueman, and Zach, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).}
+
+\newpage
+\labeltext{FINAL QUIZ STUDY SHEET}
+\pagetitle{Practice problems}
+Write a Fitch proof for each argument. Put the premises on the left of
+$\vdash$ at the top of your proof and derive the sentence on the right.
+For each derived line, cite the rule and the line numbers or subproof range
+you used. If you get stuck, ask which rule could give you the conclusion.
+
+\sectiontitle{One quantifier step}
+\hint{Each problem can be done in one step using only \allE{} or \someI.}
+\begin{problems}{0}
+  \problem{\forall x\,L(x,b)}{L(d,b)}
+  \problem{F(b)}{\exists x\,F(x)}
+  \problem{\forall x\,(S(x)\lor T(x))}{S(d)\lor T(d)}
+  \problem{\neg T(b)}{\exists x\,\neg T(x)}
+\end{problems}
+
+\sectiontitle{Two quantifier steps}
+\hint{Each of problems 5 and 6 can be done using only one application of \allE,
+one of \someI, and TFL rules as needed.}
+\begin{problems}{4}
+  \problem{\forall x\,\neg F(x)}{\exists x\,\neg F(x)}
+  \problem{\forall x\,(F(x)\land G(x))}{\exists x\,G(x)}
+\end{problems}
+\smallskip
+\hint{Each of problems 7 and 8 can be done using only two applications of the
+same quantifier rule (either \allE{} or \someI) and TFL rules as needed.}
+\begin{problems}{6}
+  \problem{\forall x\forall y\,(R(x,y)\to S(y,x))}{R(a,b)\to S(b,a)}
+  \problem{R(a,b),\quad S(b,a)}{\exists x\exists y\,(R(x,y)\land S(y,x))}
+\end{problems}
+
+\sectiontitle{Generalize with universal introduction}
+\hint{Each problem can be done using only one application of \allI{} at the end,
+with \allE{} and TFL rules as needed.}
+\begin{problems}{8}
+  \problem{\forall x\,F(x),\quad G(a)}{\forall x\,(F(x)\land G(a))}
+  \problem{\forall x\,(F(x)\land G(x))}{\forall x\,(G(x)\lor H(x))}
+  \problem{\forall x\,(F(x)\to G(x)),\quad \forall x\,(F(x)\land H(x))}{\forall x\,G(x)}
+\end{problems}
+
+\sectiontitle{Existential elimination}
+These problems prepare you for the extra-credit question on the quiz.\par\smallskip
+\hint{Each problem can be done using only one application of \someE,
+with \allE, \someI, and TFL rules as needed.}
+\begin{problems}{11}
+  \problem{\exists x\,(F(x)\land G(b)),\quad G(b)\to H(b)}{H(b)}
+  \problem{\exists x\,R(a,x)}{\exists x\,(R(a,x)\lor S(x,a))}
+  \problem{\exists x\,(F(x)\land\neg G(x)),\quad \forall x\,G(x)}{\bot}
+\end{problems}
+\end{document}
