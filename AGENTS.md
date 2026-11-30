@@ -1,5 +1,13 @@
 # Repository guidance
 
+## Fitch diagrams for teaching pages
+
+For read-only Fitch proofs or rule schemas in standalone HTML, use
+[fitch-html/README.md](fitch-html/README.md). The renderer accepts the grading
+checker's nested proof JSON with wffstr and jstr fields. Preserve formulas,
+citations, and surrounding handout wording. Use original or published
+examples and keep draft answer keys and student data out of teaching pages.
+
 ## Reusable FOL truth and witness/counterexample explanations
 
 For truth in finite FOL models or quiz feedback, start with

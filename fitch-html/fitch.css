@@ -1,0 +1,50 @@
+.fitch-html {
+  width: 100%;
+  border-collapse: collapse;
+  font: 1.05em/1.5 "Cambria Math", "STIX Two Math", Georgia, serif;
+  text-align: start;
+}
+.fitch-html td, .fitch-html th { padding: 0; border: 0; }
+.fitch-html td { vertical-align: top; }
+.fitch-html .fitch-html-number {
+  width: 1%;
+  padding: .12em .55em .12em 0;
+  font-weight: normal;
+  text-align: end;
+  vertical-align: top;
+}
+.fitch-html .fitch-html-citation {
+  width: 1%;
+  padding: .12em 0 .12em .65em;
+  white-space: pre;
+}
+.fitch-html .fitch-html-scopes { display: flex; }
+.fitch-html .fitch-html-rail {
+  flex: 0 0 clamp(.55em, 2vw, 1em);
+  border-inline-start: 1px solid;
+}
+.fitch-html .fitch-html-content {
+  min-width: 0;
+  flex: 1;
+  border-inline-start: 1px solid;
+}
+.fitch-html .fitch-html-formula {
+  display: inline-block;
+  max-width: 100%;
+  padding: .12em .5em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.fitch-html .fitch-html-header { border-block-end: 1px solid; }
+.fitch-html .fitch-html-gap .fitch-html-scopes { min-height: .42em; }
+.fitch-html .fitch-html-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 27rem) {
+  .fitch-html .fitch-html-citation { white-space: pre-wrap; }
+}

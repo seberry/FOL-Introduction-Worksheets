@@ -1,0 +1,9 @@
+[
+  {"line": "m", "wffstr": "∃xA(… x … x …)", "jstr": ""},
+  [
+    {"line": "i", "wffstr": "A(… c … c …)", "jstr": "Hyp"},
+    {"line": null, "wffstr": "⋮", "jstr": ""},
+    {"line": "j", "wffstr": "B", "jstr": ""}
+  ],
+  {"line": null, "wffstr": "B", "jstr": "∃E m, i–j"}
+]
