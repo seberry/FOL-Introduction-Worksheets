@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sample problems and a personal study checklist for the P250 final exam.">
+  <title>P250 Final Exam Study Directory</title>
+  <link rel="stylesheet" href="../fitch-html/fitch.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to study guide</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="course-name">P250 Introductory Symbolic Logic</p>
+      <h1>Final exam study directory</h1>
+      <p class="intro">Think of the final as excerpts from the quizzes stapled together, plus some extra-credit problems. Try the sample problems one topic at a time, then add the topics you want to revisit to your checklist.</p>
+      <nav class="hero-links" aria-label="Study links">
+        <a href="https://iu.instructure.com/courses/2418950/modules">Canvas Modules</a>
+        <a href="#mixed-review">Mixed review</a>
+        <a href="#extra-credit">Optional challenges</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap layout" tabindex="-1">
+    <nav class="review-switch" id="study-controls" aria-label="Study guide views" hidden>
+      <button type="button" class="button view-button" id="open-diagnostics" aria-controls="diagnostic-view" aria-pressed="true">Sample problems</button>
+      <button type="button" class="button view-button" id="open-plan" aria-controls="study-plan" aria-pressed="false">My checklist <span id="plan-count">(0)</span></button>
+    </nav>
+    <section id="diagnostic-view" aria-labelledby="diagnostic-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="diagnostic-title" tabindex="-1">Check your skills</h2>
+          <p class="status" id="topic-status" hidden></p>
+        </div>
+        <div class="topic-picker" id="topic-picker" hidden>
+          <label for="jump-to-topic">Jump to a topic</label>
+          <select id="jump-to-topic"></select>
+        </div>
+      </div>
+      <noscript><p>All sample problems, answers, and study materials are shown. Enable JavaScript to build a personal checklist.</p></noscript>
+      <div id="topics">
+        <article class="topic" data-weeks="1 2" aria-labelledby="quiz-1">
+          <p class="meta">Quiz 1 · Weeks 1–2</p>
+          <h3 id="quiz-1">Find conclusions and symbolize sentences</h3>
+          <div class="diagnostic">
+            <h4>Try all three sample problems</h4>
+            <ol class="sample-problems">
+              <li>
+                <strong>Find the conclusion.</strong>
+                <p>Many students who study in the library after 8 p.m. report fewer distractions. If the university wants to support student success, it should invest in spaces that reduce distractions. So the campus should fund more evening study spaces.</p>
+              </li>
+              <li>
+                <strong>Translate from TFL into English.</strong>
+                <p>Use this key for problems 2 and 3. <span class="formula">S</span> means “Pat studied,” <span class="formula">Q</span> means “Pat passed the quiz,” and <span class="formula">C</span> means “The instructor curved the scores.”</p>
+                <p class="formula">(S ∧ ¬C) → Q</p>
+              </li>
+              <li>
+                <strong>Symbolize in TFL.</strong>
+                <p>“Pat passed the quiz if and only if either Pat studied or the instructor curved the scores.”</p>
+              </li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>Show all three answers</summary>
+            <div class="answer-body">
+              <ol>
+                <li>“The campus should fund more evening study spaces.”</li>
+                <li>If Pat studied and the instructor did not curve the scores, then Pat passed the quiz.</li>
+                <li><span class="formula">Q ↔ (S ∨ C)</span></li>
+              </ol>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q1-task-1" name="task"><div><label for="q1-task-1">Redo <strong>Practice Quiz (Ungraded)</strong> in Week 2 and check <strong>Practice Quiz (Solutions)</strong> beside it.</label></div></li>
+            <li><input type="checkbox" id="q1-task-2" name="task"><div><label for="q1-task-2">Practice the direction of “only if” and other connectives with Week 2 <strong>Practice Quiz 2</strong>, Q1.4–6.</label></div></li>
+            <li><input type="checkbox" id="q1-task-3" name="task"><div><label for="q1-task-3">Review how to identify an argument’s conclusion.</label> <a href="https://youtu.be/1cgGL4pPaeU">Finding the Conclusion</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="2 3" aria-labelledby="quiz-2">
+          <p class="meta">Quiz 2 · Weeks 2–3</p>
+          <h3 id="quiz-2">Build truth tables and test equivalence</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Write characteristic truth tables for <span class="formula">¬, ∧, ∨, →, ↔</span>. Construct the complete table for <span class="formula">(P ∨ Q) → ¬R</span>. Use a truth table to decide whether <span class="formula">P → Q</span> and <span class="formula">¬Q → ¬P</span> are logically equivalent.</p>
+          </div>
+          <details class="answer">
+            <summary>Show answers</summary>
+            <div class="answer-body">
+              <div class="truth-tables">
+              <div class="table-scroll"><table class="truth-table">
+              <caption>Negation</caption>
+              <thead><tr><th scope="col" class="formula">P</th><th scope="col" class="formula">¬P</th></tr></thead>
+              <tbody>
+              <tr><td>T</td><td>F</td></tr>
+              <tr><td>F</td><td>T</td></tr>
+              </tbody>
+              </table></div>
+              <div class="table-scroll"><table class="truth-table">
+              <caption>Binary connectives</caption>
+              <thead><tr><th scope="col" class="formula">P</th><th scope="col" class="formula">Q</th><th scope="col" class="formula">P ∧ Q</th><th scope="col" class="formula">P ∨ Q</th><th scope="col" class="formula">P → Q</th><th scope="col" class="formula">P ↔ Q</th></tr></thead>
+              <tbody>
+              <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+              <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+              </tbody>
+              </table></div>
+              </div>
+              <div class="table-scroll"><table class="truth-table">
+              <caption>Complete truth table</caption>
+              <thead><tr><th scope="col" class="formula">P</th><th scope="col" class="formula">Q</th><th scope="col" class="formula">R</th><th scope="col" class="formula">P ∨ Q</th><th scope="col" class="formula">¬R</th><th scope="col" class="formula">(P ∨ Q) → ¬R</th></tr></thead>
+              <tbody>
+              <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+              <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+              </tbody>
+              </table></div>
+              <p>The two formulas are logically equivalent. Their final columns agree on all four rows.</p>
+              <div class="table-scroll"><table class="truth-table">
+              <caption>Equivalence check</caption>
+              <thead><tr><th scope="col" class="formula">P</th><th scope="col" class="formula">Q</th><th scope="col" class="formula">P → Q</th><th scope="col" class="formula">¬Q → ¬P</th></tr></thead>
+              <tbody>
+              <tr><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+              <tr><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+              <tr><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+              </tbody>
+              </table></div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q2-task-1" name="task"><div><label for="q2-task-1">Check Q1–2 in Week 3 <strong>Practice Quiz 2: Truthtables and Using Truthtables</strong> against the solutions beside it.</label></div></li>
+            <li><input type="checkbox" id="q2-task-2" name="task"><div><label for="q2-task-2">Drill the characteristic tables or build a table for a whole formula.</label> <a href="../connective-fluency/">Characteristic Truth Table Practice</a> · <a href="https://truth-table-trainer.vercel.app/">Shortform Truthtable Trainer</a></div></li>
+            <li><input type="checkbox" id="q2-task-3" name="task"><div><label for="q2-task-3">Redo a question on equivalence.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104146">CW: Short Form Truthtables and Equivalence</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="3 4" aria-labelledby="quiz-3">
+          <p class="meta">Quiz 3 · Weeks 3–4</p>
+          <h3 id="quiz-3">Test validity and use conditional elimination</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Use a truth table to test whether <span class="formula">P → Q, Q ∴ P</span> is valid. If it is invalid, identify a row that shows why. Then write a Fitch proof for <span class="formula">P → (Q → S), P, Q ⊢ S</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <p>The argument is invalid. Where <span class="formula">P</span> is false and <span class="formula">Q</span> is true, both premises are true and the conclusion is false.</p>
+              <div class="proof" data-proof="conditional-elimination">
+                <table class="fitch-html" aria-label="Proof using conditional elimination twice">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>P → (Q → S)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>P</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>Q</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">Q → S</span></div></div></td><td class="fitch-html-citation">→E 1,2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">S</span></div></div></td><td class="fitch-html-citation">→E 4,3</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q3-task-1" name="task"><div><label for="q3-task-1">Retry Q2–3 in Week 4 <strong>Practice Quiz</strong> and check <strong>Practice Quiz 3 (Solutions)</strong>.</label></div></li>
+            <li><input type="checkbox" id="q3-task-2" name="task"><div><label for="q3-task-2">Redo a validity problem and identify any row with true premises and a false conclusion.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104163">CW: TF Validity and Intro to Proofs</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="4 5" aria-labelledby="quiz-4">
+          <p class="meta">Quiz 4 · Weeks 4–5</p>
+          <h3 id="quiz-4">Combine conjunction and conditional rules</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Prove <span class="formula">P → (Q ∧ R), P, S ⊢ R ∧ S</span> using only <span class="formula">∧I</span>, <span class="formula">∧E</span>, and <span class="formula">→E</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <div class="proof" data-proof="three-rules">
+                <table class="fitch-html" aria-label="Proof using conjunction and conditional rules">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>P → (Q ∧ R)</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>P</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>S</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">Q ∧ R</span></div></div></td><td class="fitch-html-citation">→E 1,2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">R</span></div></div></td><td class="fitch-html-citation">∧E 4</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">R ∧ S</span></div></div></td><td class="fitch-html-citation">∧I 5,3</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q4-task-1" name="task"><div><label for="q4-task-1">Work up from a one-line proof to a three-line proof.</label> <a href="https://iu.instructure.com/courses/2418950/pages/quiz-4-extra-practice-problems">Quiz 4 Extra Practice Problems</a></div></li>
+            <li><input type="checkbox" id="q4-task-2" name="task"><div><label for="q4-task-2">Check which lines each rule needs with the schema drills.</label> <a href="../rule-schema-practice/">Rule Schema Practice</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="5 6" aria-labelledby="quiz-5">
+          <p class="meta">Quiz 5 · Weeks 5–6</p>
+          <h3 id="quiz-5">Prove a conditional using a subproof</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Prove <span class="formula">P → Q, Q → R ⊢ (P ∧ S) → R</span>. Mark the subproof and cite its line range when you apply <span class="formula">→I</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <div class="proof" data-proof="conditional-introduction">
+                <table class="fitch-html" aria-label="Proof by conditional introduction">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>P → Q</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>Q → R</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>P ∧ S</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">P</span></div></div></td><td class="fitch-html-citation">∧E 3</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">Q</span></div></div></td><td class="fitch-html-citation">→E 1,4</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">R</span></div></div></td><td class="fitch-html-citation">→E 2,5<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">7</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">(P ∧ S) → R</span></div></div></td><td class="fitch-html-citation">→I 3-6</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q5-task-1" name="task"><div><label for="q5-task-1">Try a different problem from <strong>Conditional_Introduction_Practice_Quiz.pdf</strong> in Week 6.</label></div></li>
+            <li><input type="checkbox" id="q5-task-2" name="task"><div><label for="q5-task-2">Redo the Week 5 classwork and compare with <strong>CW: Conditional Introduction Solutions</strong>.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104155">Conditional Intro classwork</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="6 7" aria-labelledby="quiz-6">
+          <p class="meta">Quiz 6 · Weeks 6–7</p>
+          <h3 id="quiz-6">Use biconditionals and reason by cases</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Prove <span class="formula">T ∨ U, T → V, U → V ⊢ V</span>. Then prove <span class="formula">L ↔ M ⊢ M ↔ L</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <p>In the first proof, both cases end in <span class="formula">V</span>. In the second, each subproof establishes one direction of the biconditional.</p>
+              <div class="proof" data-proof="proof-by-cases">
+                <table class="fitch-html" aria-label="Proof by disjunction elimination">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>T ∨ U</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>T → V</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>U → V</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>T</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">V</span></div></div></td><td class="fitch-html-citation">→E 2,4<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>U</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">7</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">V</span></div></div></td><td class="fitch-html-citation">→E 3,6<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">8</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">V</span></div></div></td><td class="fitch-html-citation">∨E 1,4-5,6-7</td></tr>
+                </tbody>
+                </table>
+              </div>
+              <div class="proof" data-proof="biconditional-introduction">
+                <table class="fitch-html" aria-label="Proof by biconditional introduction">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>L ↔ M</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>M</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">L</span></div></div></td><td class="fitch-html-citation">↔E 1,2<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>L</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">M</span></div></div></td><td class="fitch-html-citation">↔E 1,4<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">M ↔ L</span></div></div></td><td class="fitch-html-citation">↔I 2-3,4-5</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q6-task-1" name="task"><div><label for="q6-task-1">Pick a new question for the rule that caused trouble.</label> <a href="https://iu.instructure.com/courses/2418950/pages/quiz-6-practice-problems-mostly-and-v-rules">Quiz 6 Practice Problems</a></div></li>
+            <li><input type="checkbox" id="q6-task-2" name="task"><div><label for="q6-task-2">Redo a proof by cases and compare with <strong>CW: Or Elimination (solutions)</strong> in Week 6.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104189">Or Elimination classwork</a></div></li>
+            <li><input type="checkbox" id="q6-task-3" name="task"><div><label for="q6-task-3">Check citations and subproof boundaries with Week 7 <strong>Handout Common Errors and Strategy</strong>.</label></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="7 8 9" aria-labelledby="quiz-7">
+          <p class="meta">Quiz 7 · Weeks 7–9</p>
+          <h3 id="quiz-7">Use contradiction, negation, indirect proof, and explosion</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Prove <span class="formula">F → G, F → ¬G ⊢ ¬F</span> and <span class="formula">¬H → J, ¬J ⊢ H</span>. For a quick explosion check, try <span class="formula">A, ¬A ⊢ B</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <p>For <span class="formula">¬F</span>, assume <span class="formula">F</span> and derive a contradiction. For <span class="formula">H</span>, assume <span class="formula">¬H</span> and derive a contradiction.</p>
+              <div class="proof" data-proof="negation-introduction">
+                <table class="fitch-html" aria-label="Proof by negation introduction">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>F → G</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>F → ¬G</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>F</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">G</span></div></div></td><td class="fitch-html-citation">→E 1,3</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">¬G</span></div></div></td><td class="fitch-html-citation">→E 2,3</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">⊥</span></div></div></td><td class="fitch-html-citation">¬E 4,5<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">7</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">¬F</span></div></div></td><td class="fitch-html-citation">¬I 3-6</td></tr>
+                </tbody>
+                </table>
+              </div>
+              <div class="proof" data-proof="indirect-proof">
+                <table class="fitch-html" aria-label="Indirect proof of H">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>¬H → J</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>¬J</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>¬H</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">J</span></div></div></td><td class="fitch-html-citation">→E 1,3</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">⊥</span></div></div></td><td class="fitch-html-citation">¬E 4,2<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">H</span></div></div></td><td class="fitch-html-citation">IP 3-5</td></tr>
+                </tbody>
+                </table>
+              </div>
+              <div class="proof" data-proof="explosion">
+                <table class="fitch-html" aria-label="Proof using explosion">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula"><span class="fitch-html-sr">Premise. </span>A</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>¬A</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">⊥</span></div></div></td><td class="fitch-html-citation">¬E 1,2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">B</span></div></div></td><td class="fitch-html-citation">X 3</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q7-task-1" name="task"><div><label for="q7-task-1">Review <strong>Negation Elimination</strong>, <strong>Negation Introduction</strong>, or <strong>Indirect Proof and eXplosion</strong> in Weeks 7–8.</label></div></li>
+            <li><input type="checkbox" id="q7-task-2" name="task"><div><label for="q7-task-2">Try another proof and check it with the rules taught in class.</label> <a href="https://iu.instructure.com/courses/2418950/pages/last-tfl-quiz-practice-problems">Last TFL Quiz Practice Problems</a> · <a href="http://proofs.openlogicproject.org/">Course proof checker</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="9 10" aria-labelledby="quiz-8">
+          <p class="meta">Quiz 8 · Weeks 9–10</p>
+          <h3 id="quiz-8">Symbolize with one-place predicates</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>The domain is people at the university. <span class="formula">S(x)</span> means “x is a student,” <span class="formula">L(x)</span> means “x studies logic,” <span class="formula">C(x)</span> means “x drinks coffee,” and <span class="formula">T(x)</span> means “x is tired.” Symbolize “Every student who studies logic drinks coffee” and “Not everyone who studies logic is tired.”</p>
+          </div>
+          <details class="answer">
+            <summary>Show answers</summary>
+            <div class="answer-body">
+              <ol><li><span class="formula">∀x((S(x) ∧ L(x)) → C(x))</span></li><li><span class="formula">¬∀x(L(x) → T(x))</span>. An equivalent symbolization is <span class="formula">∃x(L(x) ∧ ¬T(x))</span>.</li></ol>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q8-task-1" name="task"><div><label for="q8-task-1">Review Week 10 <strong>LEC NOTES: Basic FOL Symbolization (domains, All Fs are Gs)</strong> and try another item from <strong>Practice Quiz 8 (FOL Symbol. Part I)</strong>.</label></div></li>
+            <li><input type="checkbox" id="q8-task-2" name="task"><div><label for="q8-task-2">Redo a quantifier exercise and check <strong>CW: Quantifiers II (solutions)</strong> in Week 10.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104215">Quantifiers II classwork</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="10 12 13" aria-labelledby="quiz-9">
+          <p class="meta">Quiz 9 · Weeks 10 and 12–13</p>
+          <h3 id="quiz-9">Evaluate monadic sentences in a model</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>The domain consists of Corwin and Benedict. <span class="formula">A</span> applies to both and <span class="formula">B</span> applies only to Benedict. Decide whether <span class="formula">∀x ¬B(x)</span> and <span class="formula">∃x(A(x) ∧ B(x))</span> are true. Give a counterexample for a false universal and a witness for a true existential.</p>
+          </div>
+          <details class="answer">
+            <summary>Show answers</summary>
+            <div class="answer-body">
+              <ul><li><span class="formula">∀x ¬B(x)</span> is <strong>false</strong>. Benedict is a counterexample because <span class="formula">B</span> applies to Benedict.</li>
+              <li><span class="formula">∃x(A(x) ∧ B(x))</span> is <strong>true</strong>. Benedict is a witness because both predicates apply to Benedict.</li></ul>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q9-task-1" name="task"><div><label for="q9-task-1">Compare Problem A, Q5–6 with <strong>CW: Interpretations (solutions)</strong> in Week 10.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104217">Interpretations classwork</a></div></li>
+            <li><input type="checkbox" id="q9-task-2" name="task"><div><label for="q9-task-2">Generate a fresh quiz or start with the guided worksheet.</label> <a href="../Quiz-Monadic-Truth/">Monadic Truth Quiz Generator</a> · <a href="../Intro-FOL-Worksheet-1/">Gentle FOL Truth Worksheet</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="12 13" aria-labelledby="quiz-10">
+          <p class="meta">Quiz 10 · Weeks 12–13</p>
+          <h3 id="quiz-10">Symbolize relations and nested quantifiers</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>The domain is all animals. <span class="formula">D(x)</span> means “x is a dog” and <span class="formula">L(x,y)</span> means “x is larger than y.” Symbolize “Every dog is larger than some dog” and “There is an animal that is smaller than every dog.”</p>
+          </div>
+          <details class="answer">
+            <summary>Show answers</summary>
+            <div class="answer-body">
+              <ol><li><span class="formula">∀x(D(x) → ∃y(D(y) ∧ L(x,y)))</span>. The choice of <span class="formula">y</span> may depend on <span class="formula">x</span>.</li>
+              <li><span class="formula">∃x ∀y(D(y) → L(y,x))</span>. The same animal <span class="formula">x</span> must be smaller than every dog, so <span class="formula">x</span> is in the second argument place.</li></ol>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q10-task-1" name="task"><div><label for="q10-task-1">Check Problem B, Q14–15 against <strong>CW: Polyadic Symbolization I b (solutions)</strong> in Week 12.</label> <a href="https://iu.instructure.com/courses/2418950/files/208104172">Relations II classwork</a></div></li>
+            <li><input type="checkbox" id="q10-task-2" name="task"><div><label for="q10-task-2">Practice on new sentences, watching argument order and quantifier scope.</label> <a href="../Polyadic-Symbolization-Quiz-Prep/">Polyadic Symbolization Quiz Prep</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="13 14" aria-labelledby="quiz-11">
+          <p class="meta">Quiz 11 · Weeks 13–14</p>
+          <h3 id="quiz-11">Evaluate sentences with relations in a model</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>The domain is {1, 2, 3, 4}, <span class="formula">a</span> names 2, and <span class="formula">R</span> contains exactly the ordered pairs (1,1), (1,2), (2,1), (3,3), (3,4). Decide whether each sentence is true or false.</p>
+            <ul><li><span class="formula">∃x R(x,a)</span></li><li><span class="formula">∀x R(a,x)</span></li><li><span class="formula">∃x ∀y R(x,y)</span></li><li><span class="formula">∀x ∃y R(x,y)</span></li></ul>
+            <p>Give a witness for a true existential or a counterexample for a false universal. For a nested quantifier, explain what the inner claim requires after choosing a value for the outer variable.</p>
+          </div>
+          <details class="answer">
+            <summary>Show answers</summary>
+            <div class="answer-body">
+              <ul>
+              <li><span class="formula">∃x R(x,a)</span> is <strong>true</strong>. Choose 1 because (1,2) belongs to <span class="formula">R</span>.</li>
+              <li><span class="formula">∀x R(a,x)</span> is <strong>false</strong>. Choose 2 because (2,2) is absent.</li>
+              <li><span class="formula">∃x ∀y R(x,y)</span> is <strong>false</strong>. No object is related to all four objects. For <span class="formula">x = 1, 2, 3, 4</span>, respectively, the inner universal fails at <span class="formula">y = 3, 2, 1, 1</span>.</li>
+              <li><span class="formula">∀x ∃y R(x,y)</span> is <strong>false</strong>. Choose 4 because no pair beginning with 4 belongs to <span class="formula">R</span>. At <span class="formula">x = 4</span> the inner existential is false.</li>
+              </ul>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q11-task-1" name="task"><div><label for="q11-task-1">Finish the sample quiz and write down your witnesses or counterexamples.</label> <a href="https://iu.instructure.com/courses/2418950/pages/practice-polyadic-truth-quiz">Practice Polyadic Truth Quiz</a></div></li>
+            <li><input type="checkbox" id="q11-task-2" name="task"><div><label for="q11-task-2">Try with a different model and check your true or false verdicts.</label> <a href="../FOL-Polyadic-Practice/">Polyadic Truth Game</a> · <a href="https://mrieppel.github.io/fol/">Model checker</a></div></li>
+          </ul>
+          </div>
+        </article>
+        <article class="topic" data-weeks="14 15 16" aria-labelledby="quiz-12">
+          <p class="meta">Quiz 12 and final review · Weeks 14–16</p>
+          <h3 id="quiz-12">Write quantifier proofs</h3>
+          <div class="diagnostic">
+            <h4>Try it</h4>
+            <p>Prove <span class="formula">∀x(F(x) ∧ G(x)) ⊢ ∃x G(x)</span> and <span class="formula">∀x(F(x) ∧ G(x)) ⊢ ∀x(G(x) ∨ H(x))</span>. Check the name restriction on <span class="formula">∀I</span>.</p>
+            <p><strong>Also try for the final.</strong> Prove <span class="formula">∃x(P(x) ∧ (P(x) → Q(a))) ⊢ Q(a)</span>. Check the name restriction on <span class="formula">∃E</span>.</p>
+          </div>
+          <details class="answer">
+            <summary>Show worked answers</summary>
+            <div class="answer-body">
+              <div class="proof" data-proof="existential-introduction">
+                <table class="fitch-html" aria-label="Proof by existential introduction">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀x(F(x) ∧ G(x))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">F(a) ∧ G(a)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">G(a)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∃x G(x)</span></div></div></td><td class="fitch-html-citation">∃I 3</td></tr>
+                </tbody>
+                </table>
+              </div>
+              <p>In the next proof, <span class="formula">a</span> is arbitrary. It does not occur in any undischarged assumption, including the premise.</p>
+              <div class="proof" data-proof="universal-introduction">
+                <table class="fitch-html" aria-label="Proof by universal introduction">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∀x(F(x) ∧ G(x))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">F(a) ∧ G(a)</span></div></div></td><td class="fitch-html-citation">∀E 1</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">G(a)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">G(a) ∨ H(a)</span></div></div></td><td class="fitch-html-citation">∨I 3</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">∀x(G(x) ∨ H(x))</span></div></div></td><td class="fitch-html-citation">∀I 4</td></tr>
+                </tbody>
+                </table>
+              </div>
+              <p>For <span class="formula">∃E</span>, use the fresh name <span class="formula">b</span>. It is absent from the existential premise, the conclusion of the subproof, and any other undischarged assumption.</p>
+              <div class="proof" data-proof="existential-elimination">
+                <table class="fitch-html" aria-label="Proof by existential elimination">
+                <thead class="fitch-html-sr"><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+                <tbody>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">1</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Premise. </span>∃x(P(x) ∧ (P(x) → Q(a)))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">2</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula fitch-html-header"><span class="fitch-html-sr">Start of subproof. Assumption. </span>P(b) ∧ (P(b) → Q(a))</span></div></div></td><td class="fitch-html-citation"></td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">3</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">P(b)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">4</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">P(b) → Q(a)</span></div></div></td><td class="fitch-html-citation">∧E 2</td></tr>
+                <tr class="fitch-html-row"><th scope="row" class="fitch-html-number">5</th><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span><div class="fitch-html-content"><span class="fitch-html-formula">Q(a)</span></div></div></td><td class="fitch-html-citation">→E 4,3<span class="fitch-html-sr"> End of subproof.</span></td></tr>
+                <tr class="fitch-html-gap" aria-hidden="true"><td></td><td><div class="fitch-html-scopes"><span class="fitch-html-rail" aria-hidden="true"></span></div></td><td></td></tr><tr class="fitch-html-row"><th scope="row" class="fitch-html-number">6</th><td><div class="fitch-html-scopes"><div class="fitch-html-content"><span class="fitch-html-formula">Q(a)</span></div></div></td><td class="fitch-html-citation">∃E 1,2-5</td></tr>
+                </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <div class="study-materials">
+          <h4>Study checklist</h4>
+          <ul class="checklist">
+            <li><input type="checkbox" id="q12-task-1" name="task"><div><label for="q12-task-1">Review the four rule schemas on page 1 of <strong>Quiz 12 Practice Problems</strong> in Week 15.</label> <a href="../quantifier-rules/">Quantifier Rule Basics</a></div></li>
+            <li><input type="checkbox" id="q12-task-2" name="task"><div><label for="q12-task-2">Try a new Week 16 problem without looking up its rule first. Include a problem using existential elimination.</label> <a href="https://iu.instructure.com/courses/2418950/pages/easier-finals-level-fol-practice-problems">Easier (Finals level) FOL Practice Problems</a></div></li>
+          </ul>
+          </div>
+        </article>
+      </div>
+      <div class="topic-actions" id="topic-actions" hidden>
+        <fieldset class="decision">
+          <legend>Do you want to revisit this topic?</legend>
+          <div class="actions">
+            <button type="button" class="button primary" id="mark-review">Add to my checklist</button>
+            <button type="button" class="button" id="mark-ready">I’m comfortable</button>
+          </div>
+        </fieldset>
+        <div class="step-nav" aria-label="Sample problem navigation">
+          <button type="button" class="button" id="previous-topic">Previous topic</button>
+          <button type="button" class="button" id="next-topic">Next topic</button>
+        </div>
+      </div>
+    </section>
+    <section id="study-plan" aria-labelledby="checklist-title" hidden>
+      <h2 id="checklist-title" tabindex="-1">My study checklist</h2>
+      <p class="status" id="checklist-status" role="status"></p>
+      <div class="empty" id="empty-checklist">
+        <p>Add a topic while working through the sample problems, and its practice materials will appear here.</p>
+        <button type="button" class="button" id="resume-topics">Return to sample problems</button>
+      </div>
+      <div id="plan-topics"></div>
+      <p class="status" id="save-note">Your choices and checkmarks are saved in this browser when storage is available.</p>
+    </section>
+    <div class="supplements">
+        <details class="supplement" id="mixed-review">
+          <summary>Mixed review</summary>
+          <p>Pick one problem from each group and do them together without notes.</p>
+          <ol>
+            <li>Finding a conclusion or symbolizing in TFL</li>
+            <li>Truth tables, equivalence, or validity</li>
+            <li>TFL proofs, including at least one subproof</li>
+            <li>FOL symbolization or truth in a model</li>
+            <li>FOL proofs</li>
+          </ol>
+          <p>For a ready-made set, Week 16 has an <strong>Optional Final Study Guide: Old Final</strong> and <strong>Answers to Study Guide Questions</strong>. The old final was take-home and is a little more challenging.</p>
+        </details>
+        <details class="supplement" id="extra-credit">
+          <summary>Optional challenge practice</summary>
+          <ul>
+            <li>Week 16 has an extra-credit-only handout on <strong>Fancy FOL Formalizations with identity</strong>, with practice on “only” and number claims.</li>
+            <li>For earlier quiz challenges, try Week 3 <strong>Practice Quiz 2: Truthtables and Using Truthtables</strong> Q3, Week 6 <strong>Conditional_Introduction_Practice_Quiz.pdf</strong> Q4, or Week 10 <strong>Practice Quiz 8 (FOL Symbol. Part I)</strong> Q6.</li>
+          </ul>
+        </details>
+    </div>
+  </main>
+</body>
+</html>
